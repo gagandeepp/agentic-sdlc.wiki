@@ -7,12 +7,12 @@ Each milestone ends green (CI passing) and demoable. Milestones are grouped into
 | 1 | Skeleton | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | ✅ Done ([PR #2](https://github.com/gagandeepp/agentic-sdlc/pull/2)) |
 | 2 | Event core | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | ✅ Done ([PR #2](https://github.com/gagandeepp/agentic-sdlc/pull/2)) |
 | 3 | Agent layer | [Plan 2: Agent layer](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-2-agent-layer.md) | ✅ Done ([PR #3](https://github.com/gagandeepp/agentic-sdlc/pull/3)) |
-| 4 | Orchestrator, single dev | [Plan 3: Orchestrator](https://github.com/gagandeepp/agentic-sdlc/blob/plan-3-orchestrator/docs/superpowers/plans/2026-10-13-plan-3-orchestrator.md) | 🔵 In progress |
-| 5 | Parallel devs | Plan 4 | ⚪ Not started |
-| 6 | GUI polish | Plan 5 | ⚪ Not started |
-| 7 | Ship | Plan 5 | ⚪ Not started |
+| 4 | Orchestrator, single dev | [Plan 3: Orchestrator](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-3-orchestrator.md) | ✅ Done ([PR #4](https://github.com/gagandeepp/agentic-sdlc/pull/4), follow-ups [PR #5](https://github.com/gagandeepp/agentic-sdlc/pull/5)) |
+| 5 | Parallel devs | Plan 4: Parallel devs | 🔵 Planning |
+| 6 | GUI polish | Plan 5: GUI polish | ⚪ Not started |
+| 7 | Ship | Plan 6: Ship | ⚪ Not started |
 
-M3 and M4 are planned together in the [M3/M4 overview](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-m3-m4-overview.md).
+M3 and M4 are planned together in the [M3/M4 overview](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-m3-m4-overview.md). M5 and M6 are planned together in an M5/M6 overview; they ship one after the other, M5 first.
 
 ---
 
