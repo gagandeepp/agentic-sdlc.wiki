@@ -1,0 +1,4 @@
+- [[Home]]
+- [[Milestones]]
+- [Design spec](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/specs/2026-10-13-agentic-sdlc-design.md)
+- [Design discussion](https://github.com/gagandeepp/agentic-sdlc/discussions/1)
