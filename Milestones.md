@@ -4,8 +4,8 @@ Each milestone ends green (CI passing) and demoable. Milestones are grouped into
 
 | # | Milestone | Plan | Status |
 |---|---|---|---|
-| 1 | Skeleton | Plan 1: Foundation | 🟡 Planning |
-| 2 | Event core | Plan 1: Foundation | 🟡 Planning |
+| 1 | Skeleton | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | 🟡 Planned |
+| 2 | Event core | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | 🟡 Planned |
 | 3 | Agent layer | Plan 2 | ⚪ Not started |
 | 4 | Orchestrator, single dev | Plan 3 | ⚪ Not started |
 | 5 | Parallel devs | Plan 4 | ⚪ Not started |
