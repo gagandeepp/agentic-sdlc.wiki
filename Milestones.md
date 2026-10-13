@@ -4,13 +4,15 @@ Each milestone ends green (CI passing) and demoable. Milestones are grouped into
 
 | # | Milestone | Plan | Status |
 |---|---|---|---|
-| 1 | Skeleton | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | 🟡 Planned |
-| 2 | Event core | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | 🟡 Planned |
-| 3 | Agent layer | Plan 2 | ⚪ Not started |
-| 4 | Orchestrator, single dev | Plan 3 | ⚪ Not started |
+| 1 | Skeleton | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | ✅ Done ([PR #2](https://github.com/gagandeepp/agentic-sdlc/pull/2)) |
+| 2 | Event core | [Plan 1: Foundation](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-1-foundation.md) | ✅ Done ([PR #2](https://github.com/gagandeepp/agentic-sdlc/pull/2)) |
+| 3 | Agent layer | [Plan 2: Agent layer](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-plan-2-agent-layer.md) | ✅ Done ([PR #3](https://github.com/gagandeepp/agentic-sdlc/pull/3)) |
+| 4 | Orchestrator, single dev | [Plan 3: Orchestrator](https://github.com/gagandeepp/agentic-sdlc/blob/plan-3-orchestrator/docs/superpowers/plans/2026-10-13-plan-3-orchestrator.md) | 🔵 In progress |
 | 5 | Parallel devs | Plan 4 | ⚪ Not started |
 | 6 | GUI polish | Plan 5 | ⚪ Not started |
 | 7 | Ship | Plan 5 | ⚪ Not started |
+
+M3 and M4 are planned together in the [M3/M4 overview](https://github.com/gagandeepp/agentic-sdlc/blob/main/docs/superpowers/plans/2026-10-13-m3-m4-overview.md).
 
 ---
 
@@ -35,17 +37,22 @@ Each milestone ends green (CI passing) and demoable. Milestones are grouped into
 
 ## M3: Agent layer
 **Goal:** real Claude agents emitting events.
-- `AgentRunner` wraps Agent SDK sessions and maps SDK messages to events (text, thinking, tool calls/results, usage, context fill).
-- CredentialProxy: injects the API key outside the agent's environment, taps exact token usage per request, and enforces a hard budget cap.
-- A bash policy `PreToolUse` hook that emits `guardrail.blocked` events.
+- `AgentRunner` wraps Agent SDK sessions and maps SDK messages to events (text, thinking, tool calls/results).
+- CredentialProxy: agents get a placeholder token; the proxy injects the real key, meters exact tokens and cost per request, and enforces a hard budget cap.
+- Agents run as a separate `agent` uid with an allowlisted environment, so they can't read keys.
+- NeMo Guardrails checks every Bash command and scans tool results for prompt injection; file tools are confined to the workspace.
 - Role definitions (YAML + prompts) and structured-output artifact contracts.
+
+**Done:** [PR #3](https://github.com/gagandeepp/agentic-sdlc/pull/3). The live probe against the real API hasn't been run yet (it needs a key in `.env`).
 
 ## M4: Orchestrator, single dev
 **Goal:** a requirement in, a pull request out.
 - Full state machine: BA → gate → Architect → gate → Dev → Review ⇄ fix → QA ⇄ fix → DevOps → release gate.
-- Gates: Approve / Request changes / Edit / Abort. Loop limits escalate to a gate.
-- Budget and wall-clock guardrails. INTERRUPTED/resume at durable checkpoints.
-- GitOps: clone, push, draft PR, and CI status polling. The GitHub token is never exposed to agents.
+- Gates: Approve / Request changes / Edit / Abort. Loop limits and agent failures escalate to a gate.
+- Budget and wall-clock guardrails (gate waits excluded). INTERRUPTED/resume at durable checkpoints.
+- GitOps: clone, push, draft PR, and CI status polling. The GitHub token is never exposed to agents, and the git dir lives outside their reach.
+- NeMo input rails on the requirement and gate feedback (a metered Claude Haiku "guardrails" agent), and publish rails that strip secrets from everything sent to GitHub.
+- A keyless scripted demo run, and a minimal GUI to start runs, decide gates, and abort/resume.
 
 ## M5: Parallel devs
 **Goal:** several Dev agents working at the same time.
